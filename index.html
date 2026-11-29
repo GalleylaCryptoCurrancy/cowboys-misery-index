@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dallas Cowboys Misery Index — 2000–2025</title>
+<meta name="description" content="A quarter-century of Dallas Cowboys heartbreak, quantified. Every season since 2000 scored for futility, playoff pain, drought weight and signature heartbreak.">
+<style>
+  :root{
+    --navy:#003594; --navy-dark:#001c4e; --navy-mid:#2f5aa8;
+    --silver:#869397; --silver-light:#c7ccd1;
+    --paper:#f4f6fa; --card:#ffffff; --ink:#131a26; --muted:#5a6577;
+    --red:#c0392b; --red-dark:#922b21; --gold:#ffb81c;
+    --radius:14px;
+    --shadow:0 6px 24px rgba(0,28,78,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--paper);color:var(--ink);line-height:1.55}
+  a{color:var(--navy)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    background:linear-gradient(160deg,var(--navy-dark) 0%,var(--navy) 55%,#0a4bb3 100%);
+    color:#fff;padding:56px 0 46px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:340px;height:340px;
+    background:radial-gradient(circle,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 65%);border-radius:50%}
+  .hero-star{width:64px;height:64px;fill:#fff;opacity:.95}
+  .hero h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.08;font-weight:800;letter-spacing:-.5px;margin:14px 0 10px}
+  .hero h1 .accent{color:var(--gold)}
+  .hero p.lede{font-size:clamp(1rem,2.2vw,1.2rem);max-width:720px;color:#dbe6f7}
+  .hero p.lede strong{color:#fff}
+
+  .counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:34px;position:relative;z-index:1}
+  .counter{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+    border-radius:var(--radius);padding:18px 18px 14px;backdrop-filter:blur(3px)}
+  .counter .num{font-size:2.15rem;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+  .counter .lbl{font-size:.86rem;color:#cfe0f7;margin-top:2px}
+  .counter .sub{font-size:.76rem;color:#9db9dd;margin-top:6px}
+
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-size:.95rem;color:#dbe6f7;position:relative;z-index:1}
+  .hero-stats b{color:#fff;font-size:1.12rem}
+</style>
+<style>
+  /* ---------- SECTIONS ---------- */
+  section{padding:44px 0 8px}
+  h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;letter-spacing:-.3px;margin-bottom:6px}
+  h2 .kicker{display:block;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+  .section-sub{color:var(--muted);max-width:760px;margin-bottom:22px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+
+  /* ---------- CHART ---------- */
+  .chart-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .chart-tools button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);
+    font-weight:700;font-size:.85rem;padding:7px 16px;border-radius:999px;cursor:pointer}
+  .chart-tools button.active{background:var(--navy);color:#fff}
+  .chart-scroll{overflow-x:auto;padding-bottom:6px}
+  svg.chart{min-width:820px;width:100%;height:auto;display:block}
+  svg.chart .bar{cursor:pointer;transition:opacity .15s}
+  svg.chart .bar:hover{opacity:.78}
+  svg.chart .bar.selected{stroke:var(--gold);stroke-width:3}
+  svg.chart text{font-family:inherit}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:10px}
+  .legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .legend .l1::before{background:#7f97b5}.legend .l2::before{background:var(--navy)}.legend .l3::before{background:var(--red)}
+
+  /* ---------- DETAIL PANEL ---------- */
+  .detail{margin-top:18px}
+  .detail h3{font-size:1.35rem;font-weight:800}
+  .detail h3 .score{color:var(--red)}
+  .detail .meta{color:var(--muted);font-size:.92rem;margin:2px 0 10px}
+  .detail .note{font-size:1.02rem;max-width:820px}
+  .stack{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:16px 0 8px;border:1px solid #d8dee9}
+  .stack div{height:100%}
+  .stack-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 18px;font-size:.85rem;color:var(--muted)}
+  .stack-legend b{color:var(--ink)}
+  .seg-fut{background:#7f97b5}.seg-pain{background:var(--navy)}.seg-drg{background:var(--silver)}.seg-sig{background:var(--red)}
+
+  /* ---------- HALL OF PAIN ---------- */
+  .pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .pain-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;border-top:6px solid var(--red)}
+  .pain-card .rank{font-size:.75rem;font-weight:800;letter-spacing:.14em;color:var(--red)}
+  .pain-card .yr{font-size:1.9rem;font-weight:800;line-height:1.1}
+  .pain-card .sc{font-weight:800;color:var(--navy)}
+  .pain-card p{font-size:.88rem;color:var(--muted);margin-top:6px}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;margin:8px 0 0 6px;padding-left:26px;border-left:3px solid var(--silver-light)}
+  .tl-item{position:relative;padding:0 0 22px}
+  .tl-item::before{content:"";position:absolute;left:-35.5px;top:5px;width:13px;height:13px;border-radius:50%;
+    background:var(--navy);border:3px solid var(--paper)}
+  .tl-item.bad::before{background:var(--red)}
+  .tl-item.good::before{background:#1e8449}
+  .tl-date{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+  .tl-item h4{font-size:1.05rem;font-weight:750;margin:1px 0 2px}
+  .tl-item p{color:var(--muted);font-size:.93rem;max-width:780px}
+
+  /* ---------- TABLE ---------- */
+  .table-scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem}
+  th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #e4e9f1;white-space:nowrap}
+  th{background:var(--navy);color:#fff;font-size:.8rem;letter-spacing:.04em}
+  th:first-child,td:first-child{text-align:left}
+  td:nth-child(3),th:nth-child(3){text-align:left;white-space:normal;min-width:230px}
+  tr.top td{background:#fdeeec;font-weight:600}
+  td.total{font-weight:800;color:var(--navy)}
+  tr.top td.total{color:var(--red)}
+
+  /* ---------- METHOD ---------- */
+  .method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .method-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .method-card h4{font-size:1rem;margin-bottom:4px}
+  .method-card .pts{font-weight:800;color:var(--navy)}
+  .method-card p{font-size:.88rem;color:var(--muted)}
+  .method-card code{background:#eef2f8;border-radius:5px;padding:1px 5px;font-size:.82em}
+
+  footer{margin-top:52px;background:var(--navy-dark);color:#c7d6ee;padding:34px 0 40px;font-size:.88rem}
+  footer h3{color:#fff;font-size:1rem;margin-bottom:8px}
+  footer a{color:#9db9dd}
+  footer li{margin:3px 0 3px 18px}
+  footer .fine{margin-top:16px;color:#7e97bd;font-size:.8rem;max-width:820px}
+  @media (max-width:560px){ .counter .num{font-size:1.8rem} section{padding:34px 0 4px} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="hero-star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 62.5,37.6 98,38.1 69.6,59.3 79.9,93.5 50,72.9 20.1,93.5 30.4,59.3 2,38.1 37.5,37.6"/></svg>
+    <h1>The Dallas Cowboys<br><span class="accent">Misery Index</span></h1>
+    <p class="lede">America's Team has not played in an NFC Championship Game since the 1995 season —
+      the <strong>longest drought in the NFC</strong>. Every other NFC franchise has been there since 2010.
+      This is the quarter-century of hurt, measured properly: every season from 2000 onward, scored.</p>
+
+    <div class="counters">
+      <div class="counter">
+        <div class="num" id="days-sb">—</div>
+        <div class="lbl">days since the last Super Bowl win</div>
+        <div class="sub">Super Bowl XXX · Cowboys 27, Steelers 17 · Jan 28, 1996</div>
+      </div>
+      <div class="counter">
+        <div class="num" id="days-nfc">—</div>
+        <div class="lbl">days since the last NFC Championship appearance</div>
+        <div class="sub">Cowboys 38, Packers 27 · Jan 14, 1996</div>
+      </div>
+      <div class="counter">
+        <div class="num" id="days-div">—</div>
+        <div class="lbl">days since the last divisional-round playoff win</div>
+        <div class="sub">Cowboys 30, Eagles 11 · Jan 7, 1996</div>
+      </div>
+      <div class="counter">
+        <div class="num" id="seasons-div">—</div>
+        <div class="lbl">consecutive seasons without a divisional-round win</div>
+        <div class="sub">and counting — the streak survives every rebuild</div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <span><b id="cum-misery">—</b> total Misery Units accumulated, 2000–2025</span>
+      <span><b>4</b> playoff wins since 2000 — all in the Wild Card round</span>
+      <span><b>0</b> conference title games in the 21st century</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="chart-section">
+    <h2><span class="kicker">The Index</span>Misery by season, 2000–2025</h2>
+    <p class="section-sub">Each season is scored 0–100 across four transparent components: regular-season futility,
+      playoff pain, drought weight, and signature heartbreak. Click any bar for the full autopsy.</p>
+    <div class="card">
+      <div class="chart-tools">
+        <button id="btn-chrono" class="active" type="button">Chronological</button>
+        <button id="btn-ranked" type="button">Ranked by misery</button>
+      </div>
+      <div class="chart-scroll"><svg class="chart" id="chart" viewBox="0 0 980 430" role="img" aria-label="Bar chart of Cowboys Misery Index by season"></svg></div>
+      <div class="legend">
+        <span class="l1">Under 45 — numb</span>
+        <span class="l2">45–55 — painful</span>
+        <span class="l3">55+ — generational trauma</span>
+      </div>
+      <div class="detail" id="detail"></div>
+    </div>
+  </section>
+
+  <section id="hall">
+    <h2><span class="kicker">Hall of Pain</span>The five most miserable seasons</h2>
+    <p class="section-sub">The worst of the worst, as computed by the index. Hope is the active ingredient in all five.</p>
+    <div class="pain-grid" id="pain-grid"></div>
+  </section>
+
+  <section id="timeline-section">
+    <h2><span class="kicker">Scar Tissue</span>A timeline of heartbreak</h2>
+    <p class="section-sub">The moments that built the index. All scores and dates verified against the historical record (see sources).</p>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section id="data-section">
+    <h2><span class="kicker">Full Ledger</span>Every season, every component</h2>
+    <p class="section-sub">The complete data table behind the chart. Rows in red are the top five. Nothing is hidden — argue with the formula, not the facts.</p>
+    <div class="card table-scroll">
+      <table id="data-table">
+        <thead><tr>
+          <th>Season</th><th>Record</th><th>Postseason</th>
+          <th>Futility /30</th><th>Playoff pain /30</th><th>Drought /15</th><th>Signature /25</th><th>Misery</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="method-section">
+    <h2><span class="kicker">Methodology</span>How misery is measured</h2>
+    <p class="section-sub">The Misery Index is a 0–100 score per season, built from four components that add to 100.
+      It is deliberately biased toward January: a hopeless 5–11 season hurts all autumn, but a playoff heartbreak
+      hurts forever, in high definition, in front of everyone.</p>
+    <div class="method-grid">
+      <div class="method-card">
+        <h4>1 · Regular-season futility <span class="pts">— up to 30</span></h4>
+        <p><code>(losses + ½·ties) ÷ games × 30</code>. Pure losing, no excuses. A 4–12 season scores 22.5;
+          a 13–3 season scores 5.6. The Dave Campo three-peat (three straight 5–11s, 2000–02) lives here.</p>
+      </div>
+      <div class="method-card">
+        <h4>2 · Playoff pain <span class="pts">— up to 30</span></h4>
+        <p>Missed the playoffs: <code>8</code> — or <code>14</code> with a winning/.500 record (close enough to taste it).
+          Lost the Wild Card round: <code>20</code>. Won a Wild Card game, lost the Divisional: <code>26</code>.
+          Lost the Divisional after a first-round bye: <code>30</code> — maximum expectation, maximum fall.</p>
+      </div>
+      <div class="method-card">
+        <h4>3 · Drought weight <span class="pts">— up to 15</span></h4>
+        <p><code>0.5 × (season − 1995)</code>, capped at 15. Every year further from the last NFC title game
+          makes the same failure heavier. The weight maxed out in 2025 and now just sits there, pressing.</p>
+      </div>
+      <div class="method-card">
+        <h4>4 · Signature pain <span class="pts">— up to 25</span></h4>
+        <p>A documented heartbreak bonus (0–15) for the season's defining wound — the fumbled snap (2006),
+          "Dez caught it" (2014), the Parsons trade (2025) — plus a despair streak: +3 for each extra year
+          in a run of consecutive losing seasons (capped at +9). Misery loves company.</p>
+      </div>
+    </div>
+    <p class="section-sub" style="margin-top:18px">Known limitation, stated plainly: the index measures pain, not team quality —
+      the excellent 2016 team out-scores the hopeless 2001 team because it had something to lose.
+      That is not a bug. That is the entire history of being a Cowboys fan since 1996.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>Sources</h3>
+    <ul>
+      <li>Season records &amp; postseason results — Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_Dallas_Cowboys_seasons">List of Dallas Cowboys seasons</a> (which itself compiles Pro Football Reference data).</li>
+      <li>Anchor dates (Jan 7 / Jan 14 / Jan 28, 1996) &amp; scores — Wikipedia, <a href="https://en.wikipedia.org/wiki/1995%E2%80%9396_NFL_playoffs">1995–96 NFL playoffs</a> and <a href="https://en.wikipedia.org/wiki/1995_Dallas_Cowboys_season">1995 Dallas Cowboys season</a>.</li>
+      <li>Longest NFC title-game drought; every other NFC team has appeared since 2010; Washington's January 2025 breakthrough — <a href="https://lastwordonsports.com/nfl/2026/11/21/cowboys-championship-drought/">Last Word on Sports</a>; Adam Schefter via <a href="https://www.yardbarker.com/nfl/articles/adam_schefter_flames_cowboys_for_insane_nfc_championship_game_drought/s1_17114_41601868">Yardbarker</a>.</li>
+      <li>First team with three straight 12-win seasons (2021–23) and no conference title game — Associated Press, via Last Word on Sports above.</li>
+    </ul>
+    <p class="fine">An unofficial fan-made data project, built for a poidh bounty. Not affiliated with the Dallas Cowboys or the NFL.
+      The 2026 season is in progress and unscored; its misery is still being compiled. Counters update live in your browser.
+      Heartbreak bonus values are editorial judgments, listed per season in the data file — everything else is arithmetic on the public record.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ============ DATA (verified against the sources in the footer) ============
+   p: miss = missed playoffs | wc = lost Wild Card | wcw = won WC, lost Divisional
+      divbye = lost Divisional after a first-round bye
+   hb: editorial heartbreak bonus, 0-15 (documented in DATA.md)              */
+const SEASONS = [
+ {y:2000,w:5, l:11,t:0,p:"miss",  hb:5, po:"Missed playoffs", note:"The Pickle Juice Game: a 41–14 opening-day loss to Philadelphia. Troy Aikman's final season ends at 5–11."},
+ {y:2001,w:5, l:11,t:0,p:"miss",  hb:0, po:"Missed playoffs", note:"Year two of the Dave Campo three-peat. The quarterback carousel spins: Carter, Leaf, Wright, Stoerner."},
+ {y:2002,w:5, l:11,t:0,p:"miss",  hb:8, po:"Missed playoffs", note:"Lost 19–10 to the expansion Houston Texans in the first game in Texans history. Third straight 5–11 season."},
+ {y:2003,w:10,l:6, t:0,p:"wc",    hb:0, po:"Lost Wild Card at Panthers, 29–10", note:"Bill Parcells drags Dallas back to the playoffs in year one. Carolina ends the cameo."},
+ {y:2004,w:6, l:10,t:0,p:"miss",  hb:0, po:"Missed playoffs", note:"The Vinny Testaverde season. 6–10, and a full rebuild looming."},
+ {y:2005,w:9, l:7, t:0,p:"miss",  hb:0, po:"Missed playoffs", note:"9–7 but eliminated on the final weekend. So close, so Cowboys."},
+ {y:2006,w:9, l:7, t:0,p:"wc",    hb:15,po:"Lost Wild Card at Seahawks, 21–20", note:"The Snap. Romo, the hold, the 19-yard field goal that never was."},
+ {y:2007,w:13,l:3, t:0,p:"divbye",hb:8, po:"Lost Divisional vs. Giants, 21–17", note:"13–3 and the NFC's No. 1 seed — lost at home to the Giants, who then won the Super Bowl."},
+ {y:2008,w:9, l:7, t:0,p:"miss",  hb:10,po:"Missed playoffs", note:"Win-and-in at Philadelphia for the last wild card. Lost 44–6."},
+ {y:2009,w:11,l:5, t:0,p:"wcw",   hb:0, po:"Won Wild Card vs. Eagles 34–14 · Lost Divisional at Vikings, 34–3", note:"First playoff win in 13 years — then a 34–3 demolition in Minnesota a week later."},
+ {y:2010,w:6, l:10,t:0,p:"miss",  hb:4, po:"Missed playoffs", note:"Romo breaks his collarbone; Wade Phillips is fired at 1–7. The Jason Garrett era begins."},
+ {y:2011,w:8, l:8, t:0,p:"miss",  hb:8, po:"Missed playoffs", note:"8–8. Week 17, win-and-in at the Giants: lost 31–14. A tradition is born."},
+ {y:2012,w:8, l:8, t:0,p:"miss",  hb:8, po:"Missed playoffs", note:"8–8. Week 17, win-and-in at Washington: lost 28–18. The tradition continues."},
+ {y:2013,w:8, l:8, t:0,p:"miss",  hb:10,po:"Missed playoffs", note:"8–8. Week 17, win-and-in vs. Philadelphia, Romo out after back surgery: lost 24–22 on a late interception. Three straight years, same script."},
+ {y:2014,w:12,l:4, t:0,p:"wcw",   hb:15,po:"Won Wild Card vs. Lions 24–20 · Lost Divisional at Packers, 26–21", note:"Dez caught it. The replay official in Green Bay disagreed."},
+ {y:2015,w:4, l:12,t:0,p:"miss",  hb:6, po:"Missed playoffs", note:"Romo breaks his collarbone twice. The season collapses to 4–12."},
+ {y:2016,w:13,l:3, t:0,p:"divbye",hb:13,po:"Lost Divisional vs. Packers, 34–31", note:"13–3 behind rookies Dak & Zeke. Rodgers, third-and-20, Jared Cook, Mason Crosby at the gun."},
+ {y:2017,w:9, l:7, t:0,p:"miss",  hb:3, po:"Missed playoffs", note:"Ezekiel Elliott's six-game suspension hangs over everything. 9–7, no playoffs."},
+ {y:2018,w:10,l:6, t:0,p:"wcw",   hb:0, po:"Won Wild Card vs. Seahawks 24–22 · Lost Divisional at Rams, 30–22", note:"A playoff win over Seattle, then the Rams run for 273 yards in Los Angeles."},
+ {y:2019,w:8, l:8, t:0,p:"miss",  hb:5, po:"Missed playoffs", note:"A top-ranked offense, an 8–8 record, and a Week 16 loss at Philadelphia that handed away the division. Garrett's last stand."},
+ {y:2020,w:6, l:10,t:0,p:"miss",  hb:5, po:"Missed playoffs", note:"Dak Prescott's compound ankle fracture in Week 5. A defense setting records nobody wanted."},
+ {y:2021,w:12,l:5, t:0,p:"wc",    hb:13,po:"Lost Wild Card vs. 49ers, 23–17", note:"12 wins — then a 49ers ambush and a final QB draw that ran out the clock."},
+ {y:2022,w:12,l:5, t:0,p:"wcw",   hb:6, po:"Won Wild Card at Buccaneers 31–14 · Lost Divisional at 49ers, 19–12", note:"Brett Maher misses four extra points in a playoff win; the season ends in Santa Clara on a trick play with Zeke Elliott at center."},
+ {y:2023,w:12,l:5, t:0,p:"wc",    hb:15,po:"Lost Wild Card vs. Packers, 48–32", note:"12–5, the No. 2 seed, unbeaten at home — then down 27–0 to the No. 7 seed. First 2-seed ever to lose to a 7-seed."},
+ {y:2024,w:7, l:10,t:0,p:"miss",  hb:3, po:"Missed playoffs", note:"Dak's season-ending hamstring surgery and a lame-duck head coach, while Philadelphia and Washington lap the division."},
+ {y:2025,w:7, l:9, t:1,p:"miss",  hb:8, po:"Missed playoffs", note:"Micah Parsons traded to Green Bay a week before kickoff. 7–9–1. The drought turns 30."}
+];
+
+/* ============ INDEX MATH (mirrors the documented methodology) ============ */
+function playoffPain(s){ if(s.p==="wc") return 20; if(s.p==="wcw") return 26; if(s.p==="divbye") return 30; return s.w>=8 ? 14 : 8; }
+function compute(){
+  let run = 0;
+  return SEASONS.map(s=>{
+    const losing = s.l > s.w;
+    run = losing ? run+1 : 0;
+    const despair = losing ? Math.min(9, 3*Math.max(0, run-1)) : 0;
+    const fut = (s.l + 0.5*s.t) / (s.w + s.l + s.t) * 30;
+    const pain = playoffPain(s);
+    const drg = Math.min(15, 0.5*(s.y - 1995));
+    const sig = Math.min(25, s.hb + despair);
+    const total = fut + pain + drg + sig;
+    return Object.assign({}, s, {fut, pain, drg, sig, despair, total});
+  });
+}
+const DATA = compute();
+const r1 = n => Math.round(n*10)/10;
+const fmt = n => r1(n).toFixed(1);
+
+/* ============ COUNTERS ============ */
+function daysSince(iso){
+  const then = new Date(iso + "T00:00:00Z");
+  const now = new Date();
+  const todayUTC = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return Math.floor((todayUTC - then.getTime()) / 86400000);
+}
+function lastCompletedSeason(){
+  const now = new Date();
+  const feb15 = Date.UTC(now.getUTCFullYear(), 1, 15);
+  const todayUTC = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return (todayUTC >= feb15 ? now.getUTCFullYear() : now.getUTCFullYear() - 1) - 1;
+}
+document.getElementById("days-sb").textContent  = daysSince("1996-01-28").toLocaleString("en-US");
+document.getElementById("days-nfc").textContent = daysSince("1996-01-14").toLocaleString("en-US");
+document.getElementById("days-div").textContent = daysSince("1996-01-07").toLocaleString("en-US");
+document.getElementById("seasons-div").textContent = lastCompletedSeason() - 1995;
+document.getElementById("cum-misery").textContent =
+  Math.round(DATA.reduce((a,s)=>a+s.total,0)).toLocaleString("en-US");
+
+/* ============ CHART ============ */
+const svgNS = "http://www.w3.org/2000/svg";
+let mode = "chrono", selectedYear = 2016;
+function barColor(t){ return t >= 55 ? "#c0392b" : t >= 45 ? "#003594" : "#7f97b5"; }
+function renderChart(){
+  const svg = document.getElementById("chart");
+  svg.innerHTML = "";
+  const rows = mode === "ranked" ? [...DATA].sort((a,b)=>b.total-a.total) : DATA;
+  const W = 980, top = 40, base = 376, plotH = base - top, maxV = 70;
+  const slot = (W - 54) / rows.length, bw = Math.min(26, slot - 8);
+  // gridlines
+  [0,20,40,60].forEach(v=>{
+    const y = base - (v/maxV)*plotH;
+    const line = document.createElementNS(svgNS,"line");
+    line.setAttribute("x1",44); line.setAttribute("x2",W-6);
+    line.setAttribute("y1",y); line.setAttribute("y2",y);
+    line.setAttribute("stroke", v===0 ? "#9aa7ba" : "#e1e7f0");
+    svg.appendChild(line);
+    const t = document.createElementNS(svgNS,"text");
+    t.setAttribute("x",38); t.setAttribute("y",y+4); t.setAttribute("text-anchor","end");
+    t.setAttribute("font-size","11"); t.setAttribute("fill","#5a6577"); t.textContent = v;
+    svg.appendChild(t);
+  });
+  rows.forEach((s,i)=>{
+    const h = (s.total/maxV)*plotH;
+    const x = 48 + i*slot + (slot-bw)/2, y = base - h;
+    const rect = document.createElementNS(svgNS,"rect");
+    rect.setAttribute("x",x); rect.setAttribute("y",y);
+    rect.setAttribute("width",bw); rect.setAttribute("height",h);
+    rect.setAttribute("rx",3); rect.setAttribute("fill", barColor(s.total));
+    rect.setAttribute("class","bar" + (s.y===selectedYear ? " selected" : ""));
+    rect.addEventListener("click", ()=>{ selectedYear = s.y; renderChart(); renderDetail(); });
+    const title = document.createElementNS(svgNS,"title");
+    title.textContent = s.y + " — Misery " + fmt(s.total);
+    rect.appendChild(title);
+    svg.appendChild(rect);
+    const val = document.createElementNS(svgNS,"text");
+    val.setAttribute("x", x + bw/2); val.setAttribute("y", y - 6);
+    val.setAttribute("text-anchor","middle"); val.setAttribute("font-size","10.5");
+    val.setAttribute("font-weight","700"); val.setAttribute("fill","#131a26");
+    val.textContent = fmt(s.total);
+    svg.appendChild(val);
+    const lab = document.createElementNS(svgNS,"text");
+    lab.setAttribute("x", x + bw/2); lab.setAttribute("y", base + 16);
+    lab.setAttribute("text-anchor","end"); lab.setAttribute("font-size","10.5"); lab.setAttribute("fill","#5a6577");
+    lab.setAttribute("transform", "rotate(-38 " + (x+bw/2) + " " + (base+16) + ")");
+    lab.textContent = s.y;
+    svg.appendChild(lab);
+  });
+}
+document.getElementById("btn-chrono").addEventListener("click", e=>{
+  mode="chrono"; e.target.classList.add("active");
+  document.getElementById("btn-ranked").classList.remove("active"); renderChart();
+});
+document.getElementById("btn-ranked").addEventListener("click", e=>{
+  mode="ranked"; e.target.classList.add("active");
+  document.getElementById("btn-chrono").classList.remove("active"); renderChart();
+});
+
+/* ============ DETAIL PANEL ============ */
+function rec(s){ return s.w + "–" + s.l + (s.t ? "–" + s.t : ""); }
+function renderDetail(){
+  const s = DATA.find(d=>d.y===selectedYear);
+  const seg = (cls,val)=> '<div class="' + cls + '" style="width:' + val + '%"></div>';
+  document.getElementById("detail").innerHTML =
+    "<h3>" + s.y + " — Misery <span class='score'>" + fmt(s.total) + "</span> / 100</h3>" +
+    "<div class='meta'>Record " + rec(s) + " · " + s.po + "</div>" +
+    "<p class='note'>" + s.note + "</p>" +
+    "<div class='stack'>" + seg("seg-fut",s.fut) + seg("seg-pain",s.pain) + seg("seg-drg",s.drg) + seg("seg-sig",s.sig) + "</div>" +
+    "<div class='stack-legend'>" +
+      "<span><b>Futility</b> " + fmt(s.fut) + " / 30</span>" +
+      "<span><b>Playoff pain</b> " + fmt(s.pain) + " / 30</span>" +
+      "<span><b>Drought weight</b> " + fmt(s.drg) + " / 15</span>" +
+      "<span><b>Signature pain</b> " + fmt(s.sig) + " / 25 (heartbreak " + s.hb + " + despair " + s.despair + ")</span>" +
+    "</div>";
+}
+
+/* ============ HALL OF PAIN ============ */
+const painGrid = document.getElementById("pain-grid");
+[...DATA].sort((a,b)=>b.total-a.total).slice(0,5).forEach((s,i)=>{
+  const d = document.createElement("div");
+  d.className = "pain-card";
+  d.innerHTML = "<div class='rank'>#" + (i+1) + " MOST MISERABLE</div>" +
+    "<div class='yr'>" + s.y + "</div>" +
+    "<div class='sc'>" + fmt(s.total) + " MU · " + rec(s) + "</div><p>" + s.note + "</p>";
+  painGrid.appendChild(d);
+});
+
+/* ============ TIMELINE ============ */
+const TIMELINE = [
+ {d:"Jan 28, 1996", c:"good", t:"The last good day", x:"Super Bowl XXX: Cowboys 27, Steelers 17, in Tempe — the franchise's fifth Lombardi Trophy. Nobody in Sun Devil Stadium that night imagined the wait that was coming."},
+ {d:"Sep 3, 2000", c:"bad", t:"The Pickle Juice Game", x:"Philadelphia opens the season with a surprise onside kick, fortifies itself with pickle juice against the Texas heat, and wins 41–14. Troy Aikman's final season begins with a concussion and ends at 5–11."},
+ {d:"Sep 8, 2002", c:"bad", t:"A welcome gift for Houston", x:"The expansion Houston Texans play the first game in franchise history — and beat Dallas 19–10. The Campo three-peat is complete: three straight 5–11 seasons."},
+ {d:"Jan 6, 2007", c:"bad", t:"The Snap", x:"Wild Card round at Seattle: trailing 21–20, a 19-yard field goal wins it. Tony Romo — still serving as the holder — fumbles the snap and is tackled at the 1-yard line. The most replayed special-teams play in franchise history."},
+ {d:"Jan 13, 2008", c:"bad", t:"The No. 1 seed falls at home", x:"A 13–3 season and home field throughout ends 21–17 against the Giants — who then go on to win the Super Bowl. Dallas has still never won a divisional-round game since."},
+ {d:"Dec 28, 2008", c:"bad", t:"44–6", x:"Win-and-in at Philadelphia for the final wild-card spot. The Eagles win 44–6. Two numbers that still end arguments."},
+ {d:"Jan 9, 2010", c:"good", t:"A playoff win, finally", x:"Dallas beats Philadelphia 34–14 for its first playoff victory in 13 years. Seven days later comes a 34–3 loss at Minnesota. Balance is restored."},
+ {d:"2011–2013", c:"bad", t:"The 8–8 trilogy", x:"Three consecutive 8–8 seasons, each ending in a Week 17 winner-take-all loss: at the Giants (31–14), at Washington (28–18), and at home to Philadelphia (24–22) with Romo sidelined after back surgery. Same script, three costumes."},
+ {d:"Jan 11, 2015", c:"bad", t:"Dez caught it", x:"Divisional round at Lambeau Field: fourth down, Romo to Dez Bryant at the goal line — ruled a catch on the field, overturned on replay. Green Bay 26, Dallas 21. The phrase enters the permanent language of the sport."},
+ {d:"Jan 15, 2017", c:"bad", t:"Crosby at the gun", x:"The 13–3 rookie fairytale of Dak Prescott and Ezekiel Elliott ends at home: Aaron Rodgers converts third-and-20 with a sideline throw to Jared Cook, and Mason Crosby's 51-yard field goal wins it 34–31 as time expires."},
+ {d:"Jan 16, 2022", c:"bad", t:"The draw that ate the clock", x:"Trailing San Francisco 23–17, Dallas reaches the 41-yard line — then calls a quarterback draw with 14 seconds left and no timeouts. Prescott slides as the clock hits 0:00; the umpire never gets the ball spotted. Season over, mid-play."},
+ {d:"Jan 14, 2024", c:"bad", t:"The 2-seed falls to the 7-seed", x:"Unbeaten at home all season, the 12–5 Cowboys trail Green Bay 27–0 in the second quarter and lose 48–32 — the first No. 2 seed ever eliminated by a No. 7 seed."},
+ {d:"Jan 18, 2025", c:"bad", t:"Washington leaves Dallas alone", x:"The Commanders win at Detroit to reach the NFC Championship Game. Every NFC franchise has now played in a conference title game since 2010 — except Dallas, alone with the conference's longest drought."},
+ {d:"Aug 28, 2025", c:"bad", t:"Parsons to Green Bay", x:"One week before kickoff, Dallas trades Micah Parsons — its best defensive player in a generation — to the Packers. The drought turns 30 years old."}
+];
+const tl = document.getElementById("timeline");
+TIMELINE.forEach(e=>{
+  const d = document.createElement("div");
+  d.className = "tl-item " + e.c;
+  d.innerHTML = "<div class='tl-date'>" + e.d + "</div><h4>" + e.t + "</h4><p>" + e.x + "</p>";
+  tl.appendChild(d);
+});
+
+/* ============ DATA TABLE ============ */
+const tbody = document.querySelector("#data-table tbody");
+const top5 = new Set([...DATA].sort((a,b)=>b.total-a.total).slice(0,5).map(s=>s.y));
+DATA.forEach(s=>{
+  const tr = document.createElement("tr");
+  if(top5.has(s.y)) tr.className = "top";
+  tr.innerHTML = "<td><b>" + s.y + "</b></td><td>" + rec(s) + "</td><td>" + s.po + "</td>" +
+    "<td>" + fmt(s.fut) + "</td><td>" + fmt(s.pain) + "</td><td>" + fmt(s.drg) + "</td>" +
+    "<td>" + fmt(s.sig) + "</td><td class='total'>" + fmt(s.total) + "</td>";
+  tbody.appendChild(tr);
+});
+
+renderChart();
+renderDetail();
+</script>
+</body>
+</html>
