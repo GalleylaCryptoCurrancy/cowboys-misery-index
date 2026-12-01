@@ -8,7 +8,7 @@
 | Last NFC Championship Game appearance | **Jan 14, 1996** — Cowboys 38, Packers 27, Texas Stadium | Same sources |
 | Last divisional-round playoff win | **Jan 7, 1996** — Cowboys 30, Eagles 11, Texas Stadium | Same sources |
 | NFC title-game drought | Longest in the NFC. Washington's appearance (Jan 2025, after winning at Detroit on Jan 18, 2025) left Dallas as the only NFC team whose last appearance predates 2010 — every other NFC franchise has appeared since the 2010 season; next-longest drought is Chicago (2010 season) | Last Word on Sports (Nov 2026); Adam Schefter via Yardbarker (Jan 2025); Wikipedia *1995 Dallas Cowboys season* ("longest such drought in the NFC… only team that still has yet to make it in the 21st century") |
-| Playoff wins since 2000 | **4** — all Wild Card round (2009, 2014, 2018, 2022 seasons); playoff record 2000–2025: 4–9 | Wikipedia, *List of Dallas Cowboys seasons* |
+| Playoff wins since 2000 | **4** — all Wild Card round (2009, 2014, 2018, 2022 seasons); playoff record 2000–2025: 4–10 | Wikipedia, *List of Dallas Cowboys seasons* |
 | Three straight 12-win seasons, no title game | 2021–2023: first team in NFL history to do this without reaching a conference championship (Associated Press) | AP via Last Word on Sports |
 | Day counts (as of Nov 29, 2026) | 11,263 days since the SB win · 11,277 since the NFC title game · 11,284 since the divisional win — computed with `date` and matched by the app's JS | Local `date -d` arithmetic |
 
@@ -23,14 +23,14 @@ seasons*. Components computed with the methodology in `README.md`.
 | 2000 | 5–11 | Missed playoffs | 20.6 | 8 | 2.5 | 5 | **36.1** |
 | 2001 | 5–11 | Missed playoffs | 20.6 | 8 | 3.0 | 3 | **34.6** |
 | 2002 | 5–11 | Missed playoffs | 20.6 | 8 | 3.5 | 14 | **46.1** |
-| 2003 | 10–6 | Lost WC at Panthers 29–10 | 11.2 | 20 | 4.0 | 0 | **35.2** |
-| 2004 | 6–10 | Missed playoffs | 18.8 | 8 | 4.5 | 0 | **31.2** |
+| 2003 | 10–6 | Lost WC at Panthers 29–10 | 11.3 | 20 | 4.0 | 0 | **35.3** |
+| 2004 | 6–10 | Missed playoffs | 18.8 | 8 | 4.5 | 0 | **31.3** |
 | 2005 | 9–7 | Missed playoffs | 13.1 | 14 | 5.0 | 0 | **32.1** |
 | 2006 | 9–7 | Lost WC at Seahawks 21–20 | 13.1 | 20 | 5.5 | 15 | **53.6** |
 | 2007 | 13–3 | Lost Divisional vs. Giants 21–17 | 5.6 | 30 | 6.0 | 8 | **49.6** |
 | 2008 | 9–7 | Missed playoffs | 13.1 | 14 | 6.5 | 10 | **43.6** |
 | 2009 | 11–5 | Won WC vs. Eagles 34–14; Lost Div at Vikings 34–3 | 9.4 | 26 | 7.0 | 0 | **42.4** |
-| 2010 | 6–10 | Missed playoffs | 18.8 | 8 | 7.5 | 4 | **38.2** |
+| 2010 | 6–10 | Missed playoffs | 18.8 | 8 | 7.5 | 4 | **38.3** |
 | 2011 | 8–8 | Missed playoffs | 15.0 | 14 | 8.0 | 8 | **45.0** |
 | 2012 | 8–8 | Missed playoffs | 15.0 | 14 | 8.5 | 8 | **45.5** |
 | 2013 | 8–8 | Missed playoffs | 15.0 | 14 | 9.0 | 10 | **48.0** |

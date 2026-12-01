@@ -7,10 +7,10 @@
 <meta name="description" content="A quarter-century of Dallas Cowboys heartbreak, quantified. Every season since 2000 scored for futility, playoff pain, drought weight and signature heartbreak.">
 <style>
   :root{
-    --navy:#003594; --navy-dark:#001c4e; --navy-mid:#2f5aa8;
+    --navy:#003594; --navy-dark:#001c4e;
     --silver:#869397; --silver-light:#c7ccd1;
     --paper:#f4f6fa; --card:#ffffff; --ink:#131a26; --muted:#5a6577;
-    --red:#c0392b; --red-dark:#922b21; --gold:#ffb81c;
+    --red:#c0392b; --gold:#ffb81c;
     --radius:14px;
     --shadow:0 6px 24px rgba(0,28,78,.12);
   }
@@ -42,8 +42,7 @@
 
   .hero-stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-size:.95rem;color:#dbe6f7;position:relative;z-index:1}
   .hero-stats b{color:#fff;font-size:1.12rem}
-</style>
-<style>
+
   /* ---------- SECTIONS ---------- */
   section{padding:44px 0 8px}
   h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;letter-spacing:-.3px;margin-bottom:6px}
@@ -60,6 +59,7 @@
   svg.chart{min-width:820px;width:100%;height:auto;display:block}
   svg.chart .bar{cursor:pointer;transition:opacity .15s}
   svg.chart .bar:hover{opacity:.78}
+  svg.chart .bar:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   svg.chart .bar.selected{stroke:var(--gold);stroke-width:3}
   svg.chart text{font-family:inherit}
   .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:10px}
